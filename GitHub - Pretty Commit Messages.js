@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         GitHub - Pretty Commit Messages
 // @namespace    https://github.com/nurullahakin
-// @version      2026-03-24
+// @version      2026-12-31
 // @description  Formats commit messages in a more readable way.
 // @author       Nurullah Akın
 // @match        https://github.com/*/*/*
@@ -77,10 +77,8 @@ async function prettifyCommitMessages() {
     }
 
     if (pageType.isPRCommits || pageType.isCommits) {
-        if (pageType.isCommits) {
-            await sleep(1000);
-        }
-        let commitEls = document.querySelectorAll("[class*=CommitRow-module__ListItem_");
+        await sleep(1000); // GitHub re-renders the rows shortly after load
+        let commitEls = document.querySelectorAll("li[class*='ListItem_']");
         for (let commitEl of commitEls) {
             let messageLinkEl = commitEl.querySelector("h4 a");
             let commitMessage = messageLinkEl.textContent.trim();
@@ -96,7 +94,7 @@ async function prettifyCommitMessages() {
     }
 
     if (pageType.isCommit) {
-        let commitHeadingEl = document.querySelector("[class*='CommitHeader-module__commitMessageContainer__']");
+        let commitHeadingEl = document.querySelector("[class*='commitMessageContainer__']");
         let firstLineEl = commitHeadingEl.querySelector("div");
         let commitMessage = firstLineEl.textContent.trim();
         let parsedMessage = parseCommitMessage(commitMessage);
