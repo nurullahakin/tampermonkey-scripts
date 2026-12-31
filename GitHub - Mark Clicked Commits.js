@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         GitHub - Mark Clicked Commits
 // @namespace    https://github.com/buluterol
-// @version      2025-07-22
+// @version      2026-12-31
 // @description  Marks clicked commits in GitHub PR
 // @author       buluterol
 // @match        https://github.com/*/*/pull/*
@@ -10,33 +10,43 @@
 // ==/UserScript==
 
 (function () {
-    let markedCommits = getMarkedCommitHashes();
+    const LINK_SELECTOR = "a[href*='/commits/']";
 
-    window.addEventListener("load", function () {
-        document.querySelectorAll("a[href*='/commits/']").forEach(function (link) {
-            let linkCommitHash = getCommitHashFromLink(link);
+    // GitHub re-renders the commit rows (hydration, navigation), which removes the marks.
+    // Re-mark on every DOM change.
+    let isMarkScheduled = false;
+    new MutationObserver(() => {
+        if (isMarkScheduled) {
+            return;
+        }
+        isMarkScheduled = true;
+        requestAnimationFrame(() => {
+            isMarkScheduled = false;
+            markLinks();
+        });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+    markLinks();
 
-            if (markedCommits.includes(linkCommitHash)) {
+    document.addEventListener("click", (e) => handleClick(e, 0), true);
+    document.addEventListener("auxclick", (e) => handleClick(e, 1), true);
+
+    function handleClick(e, button) {
+        let link = e.target.closest(LINK_SELECTOR);
+        if (!link || e.button !== button) {
+            return;
+        }
+        markLink(link);
+        markCommit(getCommitHashFromLink(link));
+    }
+
+    function markLinks() {
+        let markedCommits = getMarkedCommitHashes();
+        document.querySelectorAll(LINK_SELECTOR).forEach((link) => {
+            if (markedCommits.includes(getCommitHashFromLink(link))) {
                 markLink(link);
             }
-
-            link.addEventListener("click", function (e) {
-                if (e.button !== 0) {
-                    return;
-                }
-                markLink(this);
-                markCommit(linkCommitHash);
-            });
-
-            link.addEventListener("auxclick", function (e) {
-                if (e.button !== 1) {
-                    return;
-                }
-                markLink(this);
-                markCommit(linkCommitHash);
-            });
         });
-    });
+    }
 
     function getCommitHashFromLink(link) {
         let href = link.getAttribute("href");
