@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         GitHub - Pretty PR Files
 // @namespace    https://github.com/nurullahakin
-// @version      2025-11-14
+// @version      2026-12-31
 // @description  Makes the files more readable by spacing.
 // @author       Nurullah Akın
 // @match        https://github.com/*/*/pull/*/changes
@@ -80,7 +80,7 @@
         styleSheet.textContent = styles;
         document.head.appendChild(styleSheet);
         document
-            .querySelectorAll(`[class*="DiffFileHeader-module__diff-file-header__"] > div:nth-child(3)`)
+            .querySelectorAll(`[class*="diff-file-header__"] > div:nth-child(3)`)
             .forEach((el) => {
                 el.classList.remove("gap-2"); // somehow not overridable with !important
             });
