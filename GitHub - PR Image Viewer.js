@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         GitHub - PR - Image Viewer
 // @namespace    https://github.com/nurullahakin
-// @version      2026-11-04
+// @version      2026-12-31
 // @description  Click an image in the GitHub PR description to open it in a viewer with prev/next and keyboard navigation.
 // @author       Nurullah Akın
 // @match        https://github.com/*/*/pull/*
@@ -14,7 +14,7 @@
   'use strict';
 
   const BODY_SELECTORS = [
-    '.js-command-palette-pull-body .comment-body', // classic PR conversation page
+    '[id^="pullrequest-"] .comment-body',          // classic PR conversation page
     '[data-testid="issue-body"] .markdown-body',   // newer React views
   ];
 
