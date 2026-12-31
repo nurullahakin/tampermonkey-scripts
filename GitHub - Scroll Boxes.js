@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         GitHub - Scroll Boxes
 // @namespace    https://github.com/nurullahakin
-// @version      2026-11-16
+// @version      2026-12-31
 // @description  Create arbitrary scroll boxes in GitHub issues/PRs by placing special markers in the body or comments.
 // @author       Nurullah Akın
 // @match        https://github.com/*/*/issues/*
@@ -78,10 +78,8 @@
             .has-overflow > .scroll-container {
                 background-color: hsl(0, 0%, 0%, 0.025);
             }
-            .scroll-container [class*="TaskListItems-module__task-list-item--"] > div.position-relative,
-            .scroll-container [class*="TaskListItems-module__bullet-task-item--"] > div.position-relative,
-            .scroll-container [class*="TaskListItems-module__task-list-item__"] > div.position-relative,
-            .scroll-container [class*="TaskListItems-module__bullet-task-item__"] > div.position-relative,
+            .scroll-container [class*="task-list-item__"] > div.position-relative,
+            .scroll-container [class*="bullet-task-item__"] > div.position-relative,
             .scroll-container .task-list-item
             {
                 margin-right: 0 !important;
